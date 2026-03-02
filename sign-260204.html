@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>미호랑 주간 띠별 운세 | 2026년 2월 4주</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Pretendard', sans-serif; 
+            background-color: #0f172a;
+        }
+        
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* 띠 선택기 버튼 높이 최적화 */
+        .animal-btn-width { min-width: 5.2rem; width: 5.2rem; }
+        .animal-btn-height { height: 6.5rem; } 
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .scroll-smooth { scroll-behavior: smooth; }
+        
+        .bg-pattern {
+            background-image: radial-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+
+        /* 말풍선 꼬리 효과 */
+        .speech-bubble::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 18px;
+            border-width: 6px 6px 0;
+            border-style: solid;
+            border-color: #fbbf24 transparent transparent;
+        }
+    </style>
+</head>
+<body class="min-h-screen text-slate-100 selection:bg-orange-500/30 overflow-x-hidden bg-pattern text-left">
+
+    <!-- Hero Header -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-indigo-900 via-slate-900 pt-8 pb-14 md:pt-10 md:pb-16 px-4 md:px-6 border-white/5">
+        <div id="stars-container" class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none"></div>
+        
+        <!-- max-w-4xl로 변경하여 너비 확장 -->
+        <div class="max-w-4xl mx-auto relative z-10">
+            <div class="flex items-center justify-between pl-2 md:pl-4 pr-2">
+                <div class="flex items-center justify-start gap-3 md:gap-6">
+                    <div class="relative flex items-center justify-center flex-shrink-0">
+                        <div class="relative w-14 h-14 md:w-20 md:h-20 flex-shrink-0">
+                            <div class="w-full h-full rounded-full flex items-center justify-center shadow-lg shadow-orange-500/20 bg-orange-50 p-2 overflow-hidden border-2 border-orange-400/30">
+                               <svg id="logo-miholang" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 75.87 85.04">
+                                    <path fill="#a61f24" d="M73.8,36.26C73.42,16.62,57.38.82,37.65.82S1.49,17.01,1.49,36.98c0,14.35,8.36,26.76,20.48,32.6-.16.2-.24.31-.24.31-8.66,8.38-14.94,2.67-14.94,2.67-1.1,4.71,16.24,10,16.24,10,20.84,5.04,36.13-9.87,36.13-9.87,14.72-13.32,14.65-32.25,14.65-32.25.09-1.5.08-2.89,0-4.18ZM37.73,4.58c.12,0,.24,0,.35,0,.1,0,.19,0,.29,0,.03,0,.06,0,.09,0,10.19.28,19.15,5.48,24.59,13.3.02.03.04.06.06.09.05.08.11.16.16.24.08.12.16.24.24.36.01.02.03.04.04.06.09.13.17.26.25.39.08.12.15.24.22.36,0,0,.01.02.02.02.48.78.92,1.59,1.33,2.41,3.65,10.43,1.02,17.56,1.02,17.56-4.71,17.32-20.81,17-20.81,17-8.16.63-14.55,4.63-18.65,8.11-11.8-4.35-20.21-15.7-20.21-29.01,0-17.07,13.83-30.9,30.89-30.91.03,0,.07,0,.1,0ZM45.58,72.27c-1.06,2.03-4.32,6.32-13.32,7.72,0,0-7.73,2.16-17.39-3.42,0,0,4.9.05,9.5-4.79,0,0,.29-.32.81-.84,1.14-1.12,3.4-3.19,6.29-5.02.05-.03.11-.07.16-.1,3.38-2.11,7.58-3.86,11.85-3.4,0,0-2.64,1.4-5.17,3.98-.04.04-.08.08-.12.13-1.44,1.49-2.83,3.36-3.67,5.56,0,0,7.31,2.17,11.51-.9,0,0-.11.42-.46,1.09Z"/>
+                                    <path fill="#a61f24" d="M19.58,33.86c2.65,1.72,4.42,1.67,5.21,1.51.15.92.39,1.82.72,2.67-.64,1.41-3.1,2.06-3.1,2.06-4.34.74-3.83,3.97-3.83,3.97.52-1.54,3.45-1.46,3.45-1.46,3.29.24,4.82-.74,5.38-1.25.6.76,1.28,1.45,2.03,2.05.34,1.56-1.52,3.53-1.52,3.53-3.3,2.91-1.17,5.39-1.17,5.39-.37-1.58,2.16-3.06,2.16-3.06,2.9-1.52,3.69-3.15,3.91-3.88,1.02.4,2.1.68,3.23.82.93,1.23.34,3.7.34,3.7-1.4,4.17,1.68,5.25,1.68,5.25-1.11-1.19.34-3.73.34-3.73,1.76-2.77,1.62-4.58,1.44-5.32,1.24-.22,2.41-.61,3.5-1.15,1.36.67,2.04,3,2.04,3,.85,4.32,4.07,3.72,4.07,3.72-1.55-.48-1.56-3.41-1.56-3.41.16-3.5-1.01-4.98-1.48-5.43.67-.62,1.27-1.31,1.8-2.06,1.52-.14,3.32,1.57,3.32,1.57,2.9,3.31,5.38,1.19,5.38,1.19-1.58.36-3.05-2.18-3.05-2.18-1.57-3.04-3.27-3.77-3.95-3.95.29-.88.49-1.8.59-2.75,1.21-1,3.76-.38,3.76-.38,4.17,1.42,5.26-1.66,5.26-1.66-1.19,1.1-3.73-.36-3.73-.36-2.98-1.9-4.84-1.61-5.46-1.42-.21-1.1-.57-2.15-1.04-3.14.61-1.41,3.02-2.13,3.02-2.13,4.31-.88,3.7-4.09,3.7-4.09-.47,1.55-3.4,1.57-3.4,1.57-3.52-.14-4.98,1.04-5.43,1.52-.62-.68-1.31-1.29-2.05-1.82-.25-1.54,1.54-3.44,1.54-3.44,3.3-2.91,1.16-5.39,1.16-5.39.37,1.58-2.16,3.06-2.16,3.06-3.11,1.63-3.79,3.38-3.94,4.02-1-.34-2.06-.55-3.15-.64-1-1.21-.39-3.75-.39-3.75,1.4-4.17-1.69-5.25-1.69-5.25,1.11,1.19-.34,3.73-.34,3.73-1.97,3.11-1.56,5-1.37,5.54-.95.21-1.87.53-2.73.93-1.42-.6-2.16-3-2.16-3-.92-4.3-4.12-3.66-4.12-3.66,1.56.46,1.6,3.39,1.6,3.39-.1,3.42,1.02,4.89,1.53,5.37-.61.55-1.17,1.16-1.67,1.82-1.56.35-3.54-1.49-3.54-1.49-2.95-3.27-5.4-1.11-5.4-1.11,1.58-.38,3.08,2.13,3.08,2.13,1.61,3,3.31,3.72,4,3.89-.31.85-.53,1.74-.65,2.67-1.26.85-3.63.26-3.63.26-4.16-1.44-5.27,1.63-5.27,1.63,1.2-1.1,3.73.38,3.73.38ZM37.61,23.68c5.33,0,9.64,4.32,9.64,9.64s-4.32,9.64-9.64,9.64-9.64-4.32-9.64-9.64,4.32-9.64,9.64-9.64Z"/>
+                                </svg>
+                            </div>
+                            <div class="absolute -bottom-2 left-1/2 -translate-x-1/2 bg-yellow-400 text-black text-[8px] md:text-[9px] font-black px-2 py-0.5 rounded-full border border-orange-600 shadow-md whitespace-nowrap z-20">
+                                MIHOLANG
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="text-left">
+                        <h1 class="text-xl md:text-3xl font-extrabold tracking-tight leading-tight mb-3">
+                            미호랑의 <span class="text-orange-400">주간 띠별 운세</span>
+                        </h1>
+                        <p class="text-sm md:text-base font-medium flex items-center gap-2 mt-1">
+                            <i data-lucide="calendar" class="w-4 h-4 md:w-5 md:h-5 text-orange-400"></i>
+                            <span class="text-white font-bold">[2월 4주]</span>
+                            <span class="text-slate-400">2026. 02. 22. - 02. 28.</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-row gap-2 md:gap-3 flex-shrink-0 ml-2">
+                    <a href="https://open.kakao.com/me/miholang" target="_blank" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#FEE500] text-[#3C1E1E] flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 border border-yellow-300">
+                        <i data-lucide="message-circle" class="w-5 h-5 md:w-6 md:h-6 fill-current"></i>
+                    </a>
+                    <a href="https://www.instagram.com/miholang" target="_blank" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 border border-pink-400">
+                        <i data-lucide="instagram" class="w-5 h-5 md:w-6 md:h-6"></i>
+                    </a>
+                    <a href="https://blog.naver.com/miholang" target="_blank" class="w-9 h-9 md:w-10 md:h-10 rounded-full bg-[#03C75A] text-white flex items-center justify-center shadow-lg hover:scale-110 transition-transform duration-200 border border-green-400 font-serif font-bold text-sm md:text-lg">
+                        N
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- max-w-4xl로 변경하여 너비 확장 -->
+    <main class="max-w-4xl mx-auto px-4 -mt-8 pb-20 space-y-6">
+        
+        <!-- Weekly ISSUE (사이즈 확대 수정됨) -->
+        <div class="flex justify-start">
+            <div class="w-full bg-black/60 backdrop-blur-md px-4 py-3 md:px-6 md:py-4 rounded-2xl border-2 border-orange-500 shadow-xl text-left">
+                <span class="text-orange-400 font-black mr-2 tracking-widest uppercase text-xs md:text-sm">Weekly ISSUE :</span>
+                <!-- 요청하신 폰트 사이즈 수정: text-lg md:text-xl 적용 -->
+                <span class="text-white font-bold text-lg md:text-xl leading-relaxed">
+                    🔥 강한 추진력과 열정이 폭발하는 시기, <span class="text-yellow-300">"서두름보다는 방향성이 중요"</span>
+                </span>
+            </div>
+        </div>
+
+        <!-- Animal Selector -->
+        <section class="bg-slate-800/80 backdrop-blur-xl border border-slate-700 rounded-2xl p-4 shadow-xl overflow-hidden relative">
+            <div class="flex items-center justify-between mb-3 px-1">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🌟</span>
+                    <span class="text-sm md:text-base font-black text-slate-100 uppercase tracking-wider">나의 띠 선택하기</span>
+                </div>
+                <div class="flex gap-1.5">
+                    <button onclick="scrollAnimals('left')" class="p-1.5 rounded-full bg-slate-700/50 hover:bg-slate-600 transition-colors text-slate-300 border border-slate-600">
+                        <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="scrollAnimals('right')" class="p-1.5 rounded-full bg-slate-700/50 hover:bg-slate-600 transition-colors text-slate-300 border border-slate-600">
+                        <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="animal-list" class="flex overflow-x-auto gap-3 py-1 px-4 no-scrollbar scroll-smooth">
+                <!-- Animal Buttons rendered via JS -->
+            </div>
+        </section>
+
+        <!-- Dynamic Content Area -->
+        <div id="dynamic-content"></div>
+
+        <!-- Footer -->
+        <footer class="text-center space-y-3 pt-4">
+            <div class="bg-orange-500/5 border border-orange-500/10 p-4 rounded-2xl">
+                <p class="text-orange-200 text-lg md:text-xl font-medium italic">
+                    🐯 "호랑이처럼 용감하고 여우처럼 영리한 한 주 되세요!" ✨
+                </p>
+            </div>
+            <p class="text-slate-400 text-xs opacity-90 uppercase tracking-widest">
+                © 2026 Miholang Zodiac | Tiger Fox <span class="text-base md:text-lg">🦊</span>
+            </p>
+        </footer>
+    </main>
+
+    <script>
+        const animals = [
+            { id: 'rat', name: '쥐띠', emoji: '🐭', years: '96, 84, 72년생', theme: '거센 불길에 맞서지 말고 우회하라 🌊', color: '블랙', colorHex: '#000000', gradient: 'from-gray-500 to-slate-600', text: 'white', item: '생수', itemEmoji: '💧', luckyNumber: '7',
+              message: '강한 불길(오화)과 물(자수)이 정면으로 충돌하는 시기입니다. 무리하게 맞서면 증발해버리니, 흐르는 물처럼 유연하게 상황을 넘기는 지혜가 필요합니다. 🍃', 
+              love: { title: '감정의 파도가 높게 치는 시기', body: '상대방의 사소한 말 한마디에도 자존심이 상하고 감정이 욱하고 올라올 수 있습니다. 지금 싸우면 작은 불씨가 산불처럼 번져 수습이 어렵습니다. "그럴 수도 있지"라고 넘기는 것이 이별을 막는 유일한 길입니다. 💔', key: '침묵이 곧 금이다' },
+              wealth: { title: '충동적인 지출 관리 비상령', body: '스트레스를 소비로 풀려는 심리가 강하게 발동합니다. 당장 필요 없는 물건을 사느라 카드값이 폭발할 수 있습니다. 지갑을 보수적으로 닫고, 투자는 원금 보장에 집중하며 관망하는 것이 상책입니다. 💸', key: '지갑 단속 철저히' },
+              work: { title: '독단적 결정은 고립을 자초함', body: '의욕은 앞서지만 주변 상황이 당신의 뜻대로 흘러가지 않습니다. 억지로 밀어붙이면 반발만 사게 됩니다. 혼자 결정하기보다 팀원의 의견을 경청하고 한 템포 쉬어가야 치명적인 실수를 줄일 수 있습니다. 👂', key: '한발 물러서는 지혜' },
+              social: { title: '구설수와 오해를 경계하라', body: '무심코 던진 농담이 와전되어 곤란한 상황에 처할 수 있습니다. 모임에서는 가급적 말을 아끼고, 남의 이야기에 맞장구만 쳐주는 것이 유리합니다. 당신의 말이 왜곡될 수 있으니 침묵하세요. 🤐', key: '언행을 무겁게' },
+              caution: { title: '수화상쟁(水火相爭)의 충돌', body: '무리한 경쟁은 필패를 부릅니다. 승부욕이 발동하더라도 이번 주는 져주는 것이 이기는 것입니다. 건강 상으로도 심혈관이나 신장 계통에 무리가 올 수 있으니 휴식하세요. ⚠️', key: '경쟁 회피가 상책' },
+              direction: { title: '북쪽', body: '차분하고 시원한 수(水) 기운이 머무는 곳입니다. 휴식을 취하기 좋습니다. 🧭', key: '북쪽으로 피신' }
+            },
+            { id: 'ox', name: '소띠', emoji: '🐮', years: '97, 85, 73년생', theme: '소란 속에서도 묵묵히 내 길을 🐂', color: '옐로우', colorHex: '#FACC15', gradient: 'from-yellow-400 to-amber-600', text: 'black', item: '도자기 컵', itemEmoji: '🍵', luckyNumber: '5',
+              message: '주변이 축제 분위기처럼 소란스럽고 화려해도 동요하지 마세요. 화려함 뒤에 숨겨진 허상을 꿰뚫어 보고, 당신만의 묵묵한 뚝심으로 자리를 지켜야 합니다. 🗿',
+              love: { title: '진심을 담은 대화가 필요해', body: '화려한 이벤트나 선물보다는 진솔한 대화가 통하는 시기입니다. 오해가 있었다면핑계를 대기보다 솔직하게 자신의 부족함을 인정하고 마음을 터놓으세요. 상대방도 당신의 진심을 알아줄 것입니다. 💬', key: '솔직함이 무기' },
+              wealth: { title: '작지만 확실한 행복을 챙겨라', body: '일확천금을 노리는 투자는 위험합니다. 성실하게 일해서 번 돈이 들어오며, 소소한 이득이 따릅니다. 욕심부리지 말고 현재의 자산을 지키는 것에 만족하면 오히려 재물운이 상승합니다. 💰', key: '티끌 모아 태산' },
+              work: { title: '어둠 속에서 빛을 기다리는 형상', body: '겉으로 드러나는 성과는 적어 보여도 내부는 단단해지고 있습니다. 꼬인 일들이 당장은 안 풀리는 듯해도 서서히 해결의 실마리가 보입니다. 조급해하지 말고 때를 기다리면 기회는 옵니다. 🧩', key: '이성적인 판단력' },
+              social: { title: '타인의 감정 쓰레기통 주의', body: '예민해진 지인들이 당신에게 하소연을 쏟아낼 수 있습니다. 피곤하더라도 들어주고 위로해 주면, 당신의 넓은 배려심이 훗날 든든한 평판과 인맥으로 돌아올 것입니다. 🤝', key: '넓은 아량 베풀기' },
+              caution: { title: '신경성 위장 장애 관리 필수', body: '스트레스로 인해 소화가 잘 안 되거나 위장에 탈이 날 수 있습니다. 불규칙한 식습관을 고치고, 자극적인 음식보다는 속을 편안하게 하는 따뜻한 음식을 섭취하세요. 💊', key: '소화기 건강 주의' },
+              direction: { title: '동북쪽', body: '귀인이 기다리고 있는 방향입니다. 조언을 구하거나 도움을 청하기 좋습니다. 🧭', key: '멘토를 찾아라' }
+            },
+            { id: 'tiger', name: '호랑이띠', emoji: '🐯', years: '98, 86, 74년생', theme: '거칠 것 없는 리더의 전성기 👑', color: '그린', colorHex: '#22C55E', gradient: 'from-green-500 to-emerald-700', text: 'white', item: '나무 액세서리', itemEmoji: '📿', luckyNumber: '1',
+              message: '당신의 계절(인월)과 연운이 합을 이루어 거대한 불길을 만듭니다. 물 들어올 때 노 저으라는 말처럼, 지금이 바로 당신이 주인공이 되어 무대를 장악할 때입니다. 🚣',
+              love: { title: '강렬한 카리스마로 압도하라', body: '자신감 넘치고 당당한 모습에 이성이 강한 매력을 느낍니다. 썸을 타고 있다면 주도적으로 데이트 코스를 짜고 리드해 보세요. 당신의 리더십에 상대방은 푹 빠지게 될 것입니다. 💖', key: '적극적인 리드' },
+              wealth: { title: '직관을 믿고 과감하게 투자하라', body: '금전적인 감각이 매우 날카로워집니다. 정보를 수집하고 분석했다면 과감하게 움직여도 좋은 시기입니다. 다만 올인보다는 분산 투자를 통해 안전장치를 마련하는 것이 좋습니다. 📈', key: '정보력 적극 활용' },
+              work: { title: '목표를 향한 거침없는 질주', body: '추진하던 프로젝트가 탄력을 받아 급성장합니다. 당신의 아이디어와 추진력이 빛을 발하며, 주변의 인정과 찬사를 받게 됩니다. 망설이지 말고 과감하게 밀어붙여 성과를 내세요. 🚀', key: '확실한 성과 도출' },
+              social: { title: '어디를 가나 인기 폭발', body: '모임이나 회식 자리에서 당신은 단연 돋보이는 존재입니다. 사람들이 당신의 주변으로 모여드니, 리더십을 발휘하여 모임을 주도하면 훗날 큰 도움이 될 인맥을 얻게 됩니다. 🌟', key: '모임의 중심 인물' },
+              caution: { title: '지나친 독선과 오만 경계', body: '너무 앞서나가면 주변 사람들이 힘들어할 수 있습니다. 함께 가는 지혜가 필요하며, 잘나갈수록 겸손해야 적을 만들지 않습니다. 독단적인 행동은 삼가세요. 🚫', key: '독단적인 태도 금지' },
+              direction: { title: '동쪽', body: '새로운 시작의 기운이 서려 있는 곳입니다. 활력을 얻고 싶다면 동쪽으로 가세요. 🧭', key: '활력 충전의 방향' }
+            },
+            { id: 'rabbit', name: '토끼띠', emoji: '🐰', years: '99, 87, 75년생', theme: '화려함 속에 감춰진 실속 찾기 🐇', color: '블루', colorHex: '#3B82F6', gradient: 'from-blue-400 to-cyan-600', text: 'white', item: '다이어리', itemEmoji: '📒', luckyNumber: '3',
+              message: '나무가 불을 만나 활활 타오르지만, 자칫하면 재만 남을 수 있습니다. 겉보기엔 화려하고 좋아 보이지만 실속이 없을 수 있으니 내실을 철저히 다져야 합니다. 🎭',
+              love: { title: '도화살이 발동하는 유혹의 시기', body: '인기가 많아져 여기저기서 연락이 오지만, 정작 실속 있는 만남은 드물 수 있습니다. 오는 사람 막지 말고 가는 사람 잡지 않는 쿨한 태도가 필요하며, 옥석을 잘 가려내야 합니다. 💘', key: '신중한 인연 선택' },
+              wealth: { title: '기분파 지출을 경계하라', body: '기분이 들뜨기 쉬워 계획에 없던 지출이 늘어납니다. 남에게 보여주기 위한 과시용 소비는 금물이며, 신용카드보다는 체크카드를 사용하여 지출을 통제해야 합니다. 💳', key: '충동구매 절대 자제' },
+              work: { title: '창의적인 아이디어가 샘솟다', body: '예술이나 기획, 디자인 분야에 종사한다면 최고의 한 주입니다. 머릿속에서 번뜩이는 아이디어가 쏟아집니다. 다만 실행력은 조금 부족할 수 있으니 메모하는 습관을 들이세요. 🎨', key: '창의력 십분 발휘' },
+              social: { title: '시기와 질투를 부르는 행동 주의', body: '튀는 행동이나 자랑은 주변의 적을 만듭니다. 겸손한 태도로 주변을 대하고, 남의 험담에 동참하지 않는 것이 좋습니다. 묵묵히 자신의 할 일을 하는 것이 유리합니다. 🤫', key: '겸손함 유지하기' },
+              caution: { title: '파살(破殺) 작용에 대비하라', body: '철석같이 믿었던 약속이 깨지거나 계획이 수정될 수 있습니다. 항상 플랜 B를 준비하는 치밀함이 필요하며, 상황 변화에 유연하게 대처해야 합니다. ⚠️', key: '변수에 대한 대비' },
+              direction: { title: '동남쪽', body: '꼬인 실타래를 풀어줄 귀인을 만날 수 있는 방향입니다. 🧭', key: '해결사 조우 가능' }
+            },
+            { id: 'dragon', name: '용띠', emoji: '🐲', years: '00, 88, 76년생', theme: '뜨거운 열기를 식히고 숨 고르기 🐉', color: '골드', colorHex: '#FFD700', gradient: 'from-yellow-500 to-amber-700', text: 'white', item: '금속 시계', itemEmoji: '⌚', luckyNumber: '9',
+              message: '주변의 뜨거운 화기를 식혀주는 젖은 흙처럼, 과열된 상황을 중재하고 차분하게 다음 도약을 준비하세요. 지금은 나설 때가 아니라 기반을 다질 때입니다. ⚖️',
+              love: { title: '오래된 연인 같은 편안함', body: '특별하고 화려한 이벤트보다 함께 맛있는 밥 한 끼 먹으며 나누는 대화가 더 좋습니다. 서로에게 위로가 되고 힐링이 되는 편안한 관계가 유지됩니다. 🍵', key: '힐링 데이트 즐기기' },
+              wealth: { title: '현상 유지가 곧 수익이다', body: '무리한 투자나 확장은 손실을 부를 수 있습니다. 현재 가지고 있는 자산을 안전하게 지키는 것이 이득입니다. 저축을 늘리고 보수적인 관리를 통해 미래를 대비하세요. 🏦', key: '안전 제일 주의' },
+              work: { title: '꾸준함이 결국 승리한다', body: '당장 눈에 띄는 급격한 성장은 없어도, 당신의 기반은 더욱 단단해지고 있습니다. 새로운 일을 벌이기보다는 기존 업무를 점검하고 마무리하는 것이 장기적으로 유리합니다. 🏗️', key: '내실 다지기 집중' },
+              social: { title: '신뢰를 회복하는 중재자', body: '당신의 진중하고 무게감 있는 태도가 빛을 봅니다. 주변에서 고민 상담을 해오면 성심껏 들어주세요. 당신에 대한 신뢰가 두터워지고 좋은 평판을 얻게 됩니다. 👂', key: '경청과 공감의 힘' },
+              caution: { title: '나태함과 게으름 경계', body: '상황이 너무 편안해서 나태해질 수 있습니다. 작은 목표라도 세워 실천하며 생활 루틴을 지키려고 노력해야 무기력증에 빠지지 않습니다. ⏰', key: '작심삼일 타파' },
+              direction: { title: '중앙', body: '이동보다는 현재 위치에서 중심을 잡고 버티는 것이 가장 좋습니다. 🧭', key: '현재 위치 집중' }
+            },
+            { id: 'snake', name: '뱀띠', emoji: '🐍', years: '01, 89, 77년생', theme: '치열한 경쟁 속 승리는 나의 것 🐍', color: '레드', colorHex: '#EF4444', gradient: 'from-red-500 to-rose-700', text: 'white', item: '캔들/조명', itemEmoji: '🕯️', luckyNumber: '2',
+              message: '연운과 월운이 모두 강한 경쟁을 예고합니다. 경쟁자는 곧 나의 동료이자 자극제입니다. 피하지 말고 정면 승부하되, 협력할 땐 확실히 손잡는 유연함이 필요합니다. 🤝',
+              love: { title: '강력한 라이벌의 등장', body: '마음에 둔 사람 주변에 경쟁자가 보일 수 있습니다. 주눅 들지 말고 당신만의 매력을 적극적으로 어필하세요. 자신감 있는 태도가 상대의 마음을 얻는 열쇠입니다. 💃', key: '매력 발산의 기회' },
+              wealth: { title: '이익은 나눌수록 커진다', body: '혼자 모든 이익을 독차지하려 하면 탈이 납니다. 수익이 생기면 주변과 적절히 나누세요. 베푸는 것이 결국 더 큰 기회와 재물로 돌아오는 시기입니다. 🍰', key: '나눔의 미학 실천' },
+              work: { title: '선의의 경쟁이 성과를 만든다', body: '동료와의 경쟁이 오히려 업무 효율을 높이고 성과를 만들어냅니다. 혼자 모든 것을 하려 하지 말고, 팀워크를 적절히 활용하면 더 큰 결과를 얻을 수 있습니다. ⛹️', key: '윈윈 전략 추구' },
+              social: { title: '새로운 인맥을 넓힐 기회', body: '새로운 사람들과의 교류가 활발해집니다. 적극적으로 모임에 참여하여 인맥을 넓히세요. 다양한 분야의 사람들이 당신에게 새로운 기회를 가져다줄 것입니다. 🌐', key: '인맥 확장의 적기' },
+              caution: { title: '형살(刑殺)과 관재수 주의', body: '규칙이나 법규를 어기지 않도록 각별히 조심해야 합니다. 사소한 신호 위반이나 규정 위반이 발목을 잡아 관재구설로 이어질 수 있습니다. 🚦', key: '준법 정신 준수' },
+              direction: { title: '남쪽', body: '열정과 에너지를 얻을 수 있는 방향입니다. 여행지로도 좋습니다. 🧭', key: '남쪽으로 여행' }
+            },
+            { id: 'horse', name: '말띠', emoji: '🐴', years: '02, 90, 78년생', theme: '태양처럼 뜨겁게 타오르는 전성기 🐎', color: '핑크', colorHex: '#EC4899', gradient: 'from-pink-400 to-rose-500', text: 'white', item: '선글라스', itemEmoji: '🕶️', luckyNumber: '6',
+              message: '자신의 해(Year)를 만나 에너지가 하늘을 찌릅니다. 무엇이든 할 수 있다는 자신감으로 충만하지만, 과속은 사고를 부르니 속도 조절이 필수입니다. ☀️',
+              love: { title: '영화 같은 로맨스의 주인공', body: '어디를 가나 주목받는 시기입니다. 솔로는 이성에게 대시를 받고, 커플은 사랑이 불타오릅니다. 화려하고 정열적인 데이트를 즐겨보세요. 🔥', key: '사랑의 주인공은 나' },
+              wealth: { title: '명예와 함께 따르는 재물', body: '이름이 알려지면서 자연스럽게 재물도 따릅니다. 다만 폼생폼사로 인한 지출만 조심하면 재운은 상승세입니다. 실속을 챙기는 지혜가 필요합니다. 🏆', key: '실속 챙기기 주력' },
+              work: { title: '스스로를 볶아치는 자형(自刑)', body: '능력은 충분하나 스스로에 대한 기준이 너무 높아 스트레스를 받을 수 있습니다. 완벽주의를 조금 내려놓고 여유를 가지면 일의 능률이 더 오릅니다. ☕', key: '마인드 컨트롤 중요' },
+              social: { title: '좌중을 압도하는 분위기 메이커', body: '모임에서 화려한 언변과 유머 감각으로 좌중을 압도합니다. 당신이 있는 곳은 언제나 웃음이 넘치며 인기가 하늘을 찌릅니다. 🎤', key: '최고의 분위기 메이커' },
+              caution: { title: '과유불급, 건강을 챙겨라', body: '지나친 열정은 화를 부릅니다. 심혈관 계통의 건강을 챙기며 중간중간 반드시 휴식 시간을 가져야 쓰러지지 않습니다. 🚑', key: '휴식은 필수 사항' },
+              direction: { title: '남쪽', body: '당신의 기운을 더욱 북돋아 주는 방향입니다. 🧭', key: '본거지 사수하기' }
+            },
+            { id: 'sheep', name: '양띠', emoji: '🐑', years: '03, 91, 79년생', theme: '화합과 협력으로 맺는 결실 🐑', color: '베이지', colorHex: '#F5F5DC', gradient: 'from-orange-100 to-amber-200', text: 'slate-900', item: '스카프', itemEmoji: '🧣', luckyNumber: '8',
+              message: '연운(오화)과 육합을 이루어 주변과 협력하면 생각보다 훨씬 큰 성과를 얻습니다. 혼자보다는 둘이 낫고, 함께할 때 시너지가 폭발합니다. 🍯',
+              love: { title: '서로에게 스며드는 찰떡궁합', body: '연인과의 관계가 더욱 깊어지고 단단해집니다. 다툼이 있었다면 화해하기 가장 좋은 시기이며, 결혼 이야기가 오갈 수도 있습니다. 💍', key: '사랑의 달콤한 결실' },
+              wealth: { title: '문서와 계약에 길한 운', body: '부동산이나 문서와 관련된 이득이 있습니다. 계약이나 매매에 유리한 시기이니 꼼꼼히 살펴보고 진행하면 좋은 결과를 얻습니다. 📄', key: '문서 운 대길하다' },
+              work: { title: '안정적인 마무리와 성과', body: '강한 화기를 당신이 잘 흡수하여 갈무리합니다. 마무리가 좋은 한 주이니 미뤄둔 일을 끝내고 성과를 보고하세요. 인정받게 됩니다. 🏁', key: '유종의 미 거두기' },
+              social: { title: '평화를 가져오는 중재자', body: '다툼이 있는 곳에 당신이 가면 평화가 찾아옵니다. 온화한 성품으로 주변 사람들을 조율하여 인기와 신뢰를 한몸에 받습니다. 🕊️', key: '평화의 사도 역할' },
+              caution: { title: '우유부단함을 버려라', body: '너무 남을 배려하다가 결정을 미루면 손해를 볼 수 있습니다. 맺고 끊음이 확실해야 내 몫을 챙길 수 있음을 명심하세요. ✂️', key: '단호한 결단력' },
+              direction: { title: '남서쪽', body: '편안하고 안정적인 기운이 흐르는 방향입니다. 🧭', key: '안식처를 찾아서' }
+            },
+            { id: 'monkey', name: '원숭이띠', emoji: '🐒', years: '04, 92, 80년생', theme: '변화무쌍, 이동 속에 기회가 있다 🐵', color: '화이트', colorHex: '#FFFFFF', gradient: 'from-slate-100 to-gray-300', text: 'slate-900', item: '자동차/자전거', itemEmoji: '🚗', luckyNumber: '4',
+              message: '월운(인목)과 정면으로 충돌(인신충)하여 변화와 변동이 많습니다. 두려워 말고 이 움직임 속에 숨어있는 새로운 기회를 포착해야 합니다. ✈️',
+              love: { title: '여행지에서 피어나는 로맨스', body: '장거리 연애를 시작하거나 여행지에서 우연히 인연을 만날 수 있습니다. 연인과는 낯선 곳으로 여행을 떠나 색다른 데이트를 즐겨보세요. 🚗', key: '여행 로맨스 기대' },
+              wealth: { title: '돈의 흐름이 매우 빠르다', body: '돈이 들어오고 나감이 빈번하여 정신이 없습니다. 장기 투자보다는 단기적인 이익을 취하고 빠지는 전략이 유리합니다. 📉', key: '단기 투자 전략' },
+              work: { title: '바쁘게 움직이는 역마살 발동', body: '출장이나 이동, 부서 이동 등이 빈번하게 생길 수 있습니다. 몸은 바쁘지만 그만큼 성과도 따르니 변화를 즐기며 능동적으로 대처하세요. 💼', key: '활동적인 업무 수행' },
+              social: { title: '의견 충돌과 다툼 주의', body: '주변 사람들과 의견 대립이 잦을 수 있습니다. 굳이 이기려 하지 말고 논쟁은 피하는 게 상책입니다. 감정 소모를 줄이세요. 🙉', key: '무의미한 논쟁 회피' },
+              caution: { title: '교통안전 및 사고 유의', body: '급하게 이동하다가 사고가 날 수 있습니다. 운전할 때는 평소보다 더욱 주의하고, 길을 걸을 때도 주위를 잘 살피세요. 🚗', key: '안전 운전 최우선' },
+              direction: { title: '서쪽', body: '금전운과 결실이 있는 방향입니다. 이동한다면 서쪽으로. 🧭', key: '서쪽으로 이동하라' }
+            },
+            { id: 'rooster', name: '닭띠', emoji: '🐔', years: '05, 93, 81년생', theme: '예민함을 날카로운 통찰력으로 🐔', color: '실버', colorHex: '#C0C0C0', gradient: 'from-slate-300 to-gray-500', text: 'slate-900', item: '거울', itemEmoji: '🪞', luckyNumber: '0',
+              message: '강한 화기에 금(Metal)이 녹을까 두려워 신경이 날카로워집니다. 이 예민함을 스트레스로 받지 말고, 업무를 분석하는 예리한 통찰력으로 승화시키세요. 🔪',
+              love: { title: '집착과 구속은 이별의 지름길', body: '불안한 마음에 상대를 구속하려 들면 오히려 달아납니다. 믿고 놓아주는 여유가 필요하며, 혼자만의 시간을 가지며 마음을 다스리세요. 🕊️', key: '쿨한 태도 유지' },
+              wealth: { title: '새는 돈을 막는 알뜰함', body: '꼼꼼하게 가계부를 정리하며 불필요한 지출을 막습니다. 공격적인 투자보다는 실속형 재테크가 좋으며 짠테크에 성공합니다. 📒', key: '짠테크 성공 비결' },
+              work: { title: '정밀하고 꼼꼼한 업무 처리', body: '분석하고 비판하는 능력이 탁월해집니다. 기획서 검토나 오류 수정, 디테일한 작업에서 최고의 성과를 낼 수 있는 시기입니다. 📝', key: '완벽주의 업무 스타일' },
+              social: { title: '말로 인한 상처 주의', body: '너무 솔직한 팩트 폭력으로 상대에게 씻을 수 없는 상처를 줄 수 있습니다. 부드러운 화법을 쓰도록 노력하고 지적보다는 칭찬을 하세요. 🍦', key: '예쁜 말 쓰기 노력' },
+              caution: { title: '원진살로 인한 대인관계 스트레스', body: '이유 없이 미워지는 사람이 생기거나 나를 미워하는 사람이 있을 수 있습니다. 감정 싸움하지 말고 잠시 거리를 두는 것이 약입니다. 🌪️', key: '적당한 거리 두기' },
+              direction: { title: '서북쪽', body: '복잡한 마음을 정리하고 힐링하기 좋은 방향입니다. 🧭', key: '마음 정리의 시간' }
+            },
+            { id: 'dog', name: '개띠', emoji: '🐶', years: '06, 94, 82년생', theme: '최고의 아군과 함께 비상하다 🐶', color: '브라운', colorHex: '#A52A2A', gradient: 'from-yellow-800 to-orange-900', text: 'white', item: '운동화', itemEmoji: '👟', luckyNumber: '5',
+              message: '연, 월과 삼합(三合)을 이루니 천군만마를 얻은 듯합니다. 🎉',
+              love: { title: '운명처럼 다가오는 인연', body: '마음이 통하고 대화가 잘 통하는 상대를 만납니다. 소개팅이 있다면 무조건 나가세요. 천생연분을 만날 수 있는 아주 좋은 기회입니다. 💑', key: '천생연분과의 만남' },
+              wealth: { title: '생각지 못한 행운의 재물', body: '생각지 못한 곳에서 수익이 발생하거나 뜻밖의 선물을 받습니다. 보너스나 부수입을 기대해도 좋으며 재물운이 상승 곡선을 그립니다. 🎁', key: '횡재수와 보너스' },
+              work: { title: '협력자와 함께 승승장구', body: '든든한 협력자가 나타나 난관을 해결해줍니다. 프로젝트 성공 확률이 매우 높으며, 승진이나 합격 등 좋은 소식이 들려옵니다. 📈', key: '귀인의 적극적 협력' },
+              social: { title: '인기 만점, 사람이 재산이다', body: '사람들이 당신 곁으로 모여들고 인기가 높아집니다. 베풀면 배로 돌아오니 주변 사람들에게 밥 한 끼 사는 여유를 가지세요. 🍕', key: '인기 만점의 주인공' },
+              caution: { title: '지나친 열정으로 인한 수면 부족', body: '열정이 지나쳐 밤샘을 밥 먹듯 할 수 있습니다. 컨디션 조절을 위해 수면 시간을 반드시 확보해야 건강을 해치지 않습니다. 🛌', key: '숙면 취하기 필수' },
+              direction: { title: '서북쪽', body: '귀인이 오고 재물이 쌓이는 행운의 방향입니다. 🧭', key: '행운이 깃든 방향' }
+            },
+            { id: 'pig', name: '돼지띠', emoji: '🐷', years: '07, 95, 83년생', theme: '안정 속에서 피어나는 행복 🐷', color: '그레이', colorHex: '#808080', gradient: 'from-gray-400 to-slate-600', text: 'white', item: '책/다이어리', itemEmoji: '📖', luckyNumber: '8',
+              message: '월운(인목)과 합(合)이 들어 매사가 순조롭고 편안합니다. 흐름을 거스르지 말고 즐기며 소소한 행복을 찾는 것이 최고의 전략입니다. ⛵',
+              love: { title: '사랑받고 사랑주는 다정다감함', body: '연인에게 사랑받는 행복한 한 주입니다. 맛있는 음식을 먹으며 데이트하세요. 관계가 더욱 돈독해지고 서로에 대한 애정이 깊어집니다. 🍝', key: '먹방 데이트 추천' },
+              wealth: { title: '먹을 복이 터지는 풍요로움', body: '먹을 복이 있고 대접받을 일이 생깁니다. 금전 흐름도 원활하여 여유로운 한 주가 되며, 의식주가 풍족해집니다. 🍽️', key: '의식주 풍족한 주간' },
+              work: { title: '편안함 속에서 나오는 창의력', body: '마음이 편안하니 좋은 아이디어가 샘솟습니다. 예술이나 기획 분야에 길하며, 무리하지 않아도 자연스럽게 성과가 따라옵니다. 💡', key: '아이디어 뱅크 등극' },
+              social: { title: '깊은 유대감을 쌓는 시간', body: '주변 사람들과 깊은 대화를 나누며 정서적인 유대감을 쌓습니다. 고민을 나누면 해결책을 찾고 마음의 위로를 받습니다. ☕', key: '깊은 유대감 형성' },
+              caution: { title: '변덕 부리지 말고 초심 유지', body: '주 후반부로 갈수록 마음이 흔들리거나 변덕이 생길 수 있습니다. 처음에 세운 계획과 초심을 유지해야 좋은 흐름을 이어갑니다. ⚓', key: '초심 유지하기' },
+              direction: { title: '북쪽', body: '지혜와 안정을 얻을 수 있는 길한 방향입니다. 🧭', key: '지혜의 방향 북쪽' }
+            }
+        ];
+
+        let activeId = 'tiger'; 
+        const animalList = document.getElementById('animal-list');
+
+        function renderSelector() {
+            animalList.innerHTML = animals.map(a => `
+                <button 
+                    onclick="setActive('${a.id}', event)"
+                    data-id="${a.id}"
+                    class="animal-btn-width animal-btn-height flex-shrink-0 flex flex-col items-center justify-center p-2 rounded-[1.5rem] transition-all duration-300 ${
+                        activeId === a.id 
+                        ? `shadow-2xl bg-gradient-to-br ${a.gradient} ring-4 ring-white/10 text-${a.text}` 
+                        : 'glass-card border-white/5 text-slate-400 hover:bg-white/5'
+                    }"
+                >
+                    <span class="text-3xl mb-2 transition-transform duration-300 ${activeId === a.id ? 'rotate-6 scale-110' : 'grayscale opacity-60'}">
+                        ${a.emoji}
+                    </span>
+                    <span class="text-[11px] font-bold tracking-tight">
+                        ${a.name}
+                    </span>
+                    <span class="text-[9px] opacity-60 mt-0.5 whitespace-nowrap">
+                        ${a.years.split(',')[0]}~
+                    </span>
+                </button>
+            `).join('');
+        }
+
+        function renderContent() {
+            const data = animals.find(a => a.id === activeId) || animals[0];
+            const content = document.getElementById('dynamic-content');
+            
+            content.innerHTML = `
+                <section class="space-y-6 text-left">
+                    <!-- Main Banner Card -->
+                    <div class="rounded-[2.5rem] overflow-hidden shadow-2xl relative">
+                        <div class="absolute inset-0 bg-gradient-to-br ${data.gradient} opacity-90"></div>
+                        <div class="relative p-6 md:p-10 flex flex-col md:flex-row items-center gap-6 md:gap-8">
+                            
+                            <!-- 이모지 영역 가로 폭 최적화 (w-16 md:w-24) -->
+                            <div class="relative flex-shrink-0 w-16 md:w-24 flex justify-center">
+                                <div class="absolute top-[20px] -left-[120px] md:-top-10 md:-left-6 z-[33] bg-yellow-400 text-black px-3 py-1.5 rounded-xl font-black text-[11px] shadow-xl speech-bubble animate-bounce whitespace-nowrap border-2 border-orange-600">
+                                    🐯 미호랑의 조언
+                                </div>
+                                <div class="text-[75px] md:text-[90px] leading-none drop-shadow-2xl">
+                                    ${data.emoji}
+                                </div>
+                            </div>
+
+                            <div class="flex-grow text-center md:text-left ${data.text === 'white' ? 'text-white' : 'text-slate-900'}">
+                                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-2">
+                                    <!-- 연도 뱃지 스타일 변경 (볼드 제외, 배경 진하게) -->
+                                    <span class="px-4 py-1 rounded-full bg-black/40 text-xs md:text-sm font-medium uppercase tracking-widest border border-white/10 shadow-sm">${data.years}</span>
+                                    <div class="flex items-baseline gap-[15px]">
+                                        <!-- 모든 띠 폰트 사이즈 및 이태릭 효과 적용 -->
+                                        <span class="text-3xl md:text-4xl italic font-black">${data.name}</span>
+                                        <span class="text-lg md:text-xl font-normal opacity-90">주간 운세</span>
+                                    </div>
+                                </div>
+                                <!-- 메인 타이틀 (큰따옴표 제거) -->
+                                <h3 class="text-xl md:text-2xl font-black mb-4 tracking-tighter leading-tight drop-shadow-sm">
+                                    ${data.theme}
+                                </h3>
+                                <!-- 조언 폰트 (큰따옴표 제거, 볼드 빼기, 이태릭 빼기) -->
+                                <div class="p-4 rounded-2xl bg-white/15 backdrop-blur-md border border-white/20 inline-block shadow-lg">
+                                    <p class="text-base md:text-lg leading-relaxed">
+                                        ${data.message}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Detail Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${renderDetailCard('Love', data.love, 'heart', 'pink')}
+                        ${renderDetailCard('Wealth', data.wealth, 'coins', 'orange')}
+                        ${renderDetailCard('Work', data.work, 'briefcase', 'indigo')}
+                        ${renderDetailCard('Social', data.social, 'users', 'emerald')}
+                    </div>
+
+                    <!-- Lucky Items -->
+                    <div class="bg-black/95 p-6 rounded-[2rem] flex flex-wrap items-center justify-around gap-6 border-2 border-orange-500 shadow-2xl relative overflow-hidden">
+                        <div class="absolute top-0 right-0 w-24 h-24 bg-orange-500/5 blur-3xl pointer-events-none"></div>
+                        
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/15 flex items-center justify-center text-orange-400 border border-orange-500/40">
+                                <i data-lucide="palette" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-500 font-black uppercase tracking-widest mb-1">Lucky Color</p>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-base md:text-lg font-black text-white tracking-tighter">${data.color}</span>
+                                    <div class="w-4 h-4 rounded-full border border-white/20 shadow-lg" style="background-color: ${data.colorHex}"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/15 flex items-center justify-center text-orange-400 border border-orange-500/40">
+                                <i data-lucide="hash" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-500 font-black uppercase tracking-widest mb-1">Lucky Number</p>
+                                <span class="text-base md:text-lg font-black text-white tracking-tighter">${data.luckyNumber}</span>
+                            </div>
+                        </div>
+
+                        <div class="w-px h-10 bg-white/10 hidden md:block"></div>
+
+                        <div class="flex items-center gap-4">
+                            <div class="w-12 h-12 rounded-xl bg-orange-500/15 flex items-center justify-center text-orange-400 border border-orange-500/40">
+                                <i data-lucide="gem" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] text-slate-500 font-black uppercase tracking-widest mb-1">Lucky Item</p>
+                                <span class="text-base md:text-lg font-black text-white tracking-tighter">
+                                    ${data.item} <span class="text-xl ml-1 inline-block">${data.itemEmoji}</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weekly Tips (Dynamic per Animal) -->
+                    <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-blue-500/10 backdrop-blur-xl border border-blue-500/20 p-5 md:p-6 rounded-3xl shadow-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-blue-500/20 flex items-center justify-center text-blue-400">
+                                    <i data-lucide="moon" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-black text-blue-100 text-lg md:text-xl">${data.caution.title}</h4>
+                            </div>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed font-medium mb-2">${data.caution.body}</p>
+                            <div class="pt-2 border-t border-blue-500/20 flex items-baseline gap-2">
+                                <span class="text-[11px] text-blue-400 font-black uppercase tracking-widest">Key:</span>
+                                <span class="text-base md:text-lg font-bold text-blue-200">${data.caution.key}</span>
+                            </div>
+                        </div>
+                        <div class="bg-emerald-500/10 backdrop-blur-xl border border-emerald-500/20 p-5 md:p-6 rounded-3xl shadow-xl">
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                    <i data-lucide="leaf" class="w-6 h-6"></i>
+                                </div>
+                                <h4 class="font-black text-emerald-100 text-lg md:text-xl">행운의 방향: ${data.direction.title}</h4>
+                            </div>
+                            <p class="text-sm md:text-base text-slate-300 leading-relaxed font-medium mb-2">${data.direction.body}</p>
+                            <div class="pt-2 border-t border-emerald-500/20 flex items-baseline gap-2">
+                                <span class="text-[11px] text-emerald-400 font-black uppercase tracking-widest">Key:</span>
+                                <span class="text-base md:text-lg font-bold text-emerald-200">${data.direction.key}</span>
+                            </div>
+                        </div>
+                    </section>
+                </section>
+            `;
+            lucide.createIcons();
+        }
+
+        function renderDetailCard(type, content, icon, colorBase) {
+            const colors = {
+                pink: 'text-pink-400 bg-pink-400/10 border-pink-400/20',
+                orange: 'text-orange-400 bg-orange-400/10 border-orange-400/20',
+                indigo: 'text-indigo-400 bg-indigo-400/10 border-indigo-400/20',
+                emerald: 'text-emerald-400 bg-emerald-400/10 border-emerald-400/20'
+            };
+
+            return `
+                <div class="glass-card p-6 md:p-7 rounded-[2rem] border-white/5 transition-all group">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-11 h-11 rounded-xl ${colors[colorBase]} flex items-center justify-center shadow-md">
+                            <i data-lucide="${icon}" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="font-black text-lg md:text-xl text-slate-100 uppercase tracking-tighter">${type}</h4>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="font-black text-orange-400 text-lg md:text-xl leading-tight">${content.title}</p>
+                        <p class="text-sm md:text-base text-slate-300 leading-relaxed font-medium">${content.body}</p>
+                        
+                        <div class="pt-4 border-t border-white/10 flex items-baseline gap-2">
+                            <span class="text-[12px] text-slate-500 font-black uppercase tracking-widest">🔑 Key:</span>
+                            <span class="text-base md:text-lg font-black text-yellow-400 drop-shadow-sm">${content.key}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setActive(id) {
+            activeId = id;
+            renderSelector();
+            renderContent();
+            
+            const btn = document.querySelector(`[data-id="${id}"]`);
+            if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        }
+
+        function scrollAnimals(direction) {
+            const amount = 300;
+            animalList.scrollBy({ left: direction === 'left' ? -amount : amount, behavior: 'smooth' });
+        }
+
+        window.onload = () => {
+            renderSelector();
+            renderContent();
+            lucide.createIcons();
+            
+            setTimeout(() => {
+                const btn = document.querySelector(`[data-id="${activeId}"]`);
+                if(btn) btn.scrollIntoView({ behavior: 'auto', block: 'nearest', inline: 'center' });
+            }, 100);
+        };
+    </script>
+</body>
+</html>
